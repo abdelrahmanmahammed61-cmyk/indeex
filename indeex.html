@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>IS Online Exam</title>
+<style>
+body{font-family:Arial;background:#eee;padding:20px}
+.box{background:#fff;padding:20px;border-radius:10px}
+.q{margin-bottom:15px}
+button{padding:10px 25px;font-size:16px}
+.result{font-size:20px;margin-top:20px}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Information Systems Exam</h2>
+<form id="quiz"></form>
+<button onclick="submitExam()">Submit</button>
+<div id="result" class="result"></div>
+</div>
+
+<script>
+const questions=[
+
+// ===== Chapter 1 =====
+{q:"Raw facts are called:",a:["Information","Knowledge","Data","Process"],c:2},
+{q:"A collection of facts organized is:",a:["Data","Information","Knowledge","Feedback"],c:1},
+{q:"System software example:",a:["Word","Windows","Photoshop","Excel"],c:1},
+{q:"World largest network:",a:["LAN","Intranet","Internet","Extranet"],c:2},
+{q:"Information is powerful when enables:",a:["Data collection","Decision making","Buying hardware","Hiring"],c:1},
+{q:"CBIS includes:",a:["Managers only","People and procedures","Internet only","Reports"],c:1},
+{q:"Computer physical parts:",a:["Software","Hardware","Network","Database"],c:1},
+{q:"Programs that govern computer:",a:["Hardware","Software","Data","Procedures"],c:1},
+{q:"Office 2019 is:",a:["System","Application","Database","OS"],c:1},
+{q:"Database is:",a:["Network","Database","Procedure","Software"],c:1},
+{q:"Electronic signal transmission:",a:["Processing","Telecom","Storage","Feedback"],c:1},
+{q:"Work from home:",a:["Mining","Telecommuting","Cloud","E-commerce"],c:1},
+{q:"WWW is:",a:["Intranet","Web","Private cloud","LAN"],c:1},
+{q:"Internal network:",a:["Intranet","Extranet","Internet","E-com"],c:0},
+{q:"Partners access:",a:["Intranet","Extranet","Ethernet","LAN"],c:1},
+{q:"IS department manager:",a:["CEO","CIO","User","Dev"],c:1},
+{q:"Strategies and rules:",a:["Software","Procedures","DB","HW"],c:1},
+{q:"Turning data to info:",a:["Hardware","Process","Storage","Telecom"],c:1},
+{q:"Hospitals store data:",a:["ERM","Gaming","Sheet","Social"],c:0},
+{q:"Corrective reaction:",a:["Input","Feedback","Storage","Process"],c:1},
+
+// ===== Chapter 2 =====
+{q:"Business IS types:",a:["E-com","Robotics","Super","Manual"],c:0},
+{q:"Electronic transactions:",a:["E-com","Robotics","Tele","ERP"],c:0},
+{q:"Mobile transactions:",a:["E-com","M-com","E-bus","TPS"],c:1},
+{q:"E-business performs:",a:["Sales only","All tasks","HR","Manu"],c:1},
+{q:"Transaction example:",a:["Payments","Letter","PC on","Call"],c:0},
+{q:"TPS used to:",a:["Predict","Record","Goals","Hobbies"],c:1},
+{q:"First computerized system:",a:["AI","Payroll","VR","CRM"],c:1},
+{q:"ERP manages:",a:["One office","Global org","Sales","One"],c:1},
+{q:"Routine info to managers:",a:["TPS","MIS","AI","Robotics"],c:1},
+{q:"DSS focus:",a:["Fast","Decisions","HW","Docs"],c:1},
+{q:"MIS vs DSS:",a:["Faster","Right thing","Save","Reports"],c:1},
+{q:"Model base part of:",a:["TPS","DSS","MIS","DB"],c:1},
+{q:"Model software:",a:["DBMS","MMS","ERP","CRM"],c:1},
+{q:"Groupware used to:",a:["Sales","Decisions","Repair","DB"],c:1},
+{q:"AI means:",a:["Speed","Human","Storage","Signal"],c:1},
+{q:"Small robots:",a:["Robots","Nanobots","Drones","Chips"],c:1},
+{q:"Machines take tasks:",a:["Vision","Robotics","E-com","Cloud"],c:1},
+{q:"Robots see:",a:["Vision","Learning","Neural","Expert"],c:0},
+{q:"Understand language:",a:["Learning","NLP","Neural","VR"],c:1},
+{q:"Learn from mistakes:",a:["Learning","Vision","TPS","HW"],c:0},
+{q:"Recognize patterns:",a:["Robotics","Neural","ERP","DB"],c:1},
+{q:"Acts like specialist:",a:["MIS","Expert","TPS","Input"],c:1},
+{q:"Expert rules:",a:["KB","Model","Feedback","DB"],c:0},
+{q:"3D environment:",a:["Multi","VR","ERP","Tele"],c:1},
+{q:"Immersive room:",a:["CAVE","Office","Lab","Net"],c:0},
+{q:"Motion tracker:",a:["Hands","Head","Feet","Eyes"],c:1},
+{q:"SAP supplies:",a:["HW","ERP","AV","KB"],c:1},
+{q:"B2B means:",a:["B2C","B2B","B2B","B2B"],c:1},
+{q:"C2C:",a:["C2C","Consumer","Computer","Customer"],c:1},
+{q:"E-procurement:",a:["Toys","Supplies","Taxes","Hire"],c:1},
+{q:"M-com relies:",a:["Wired","Wireless","Manual","Paper"],c:1},
+
+// ===== Chapter 3 =====
+{q:"Systems dev is:",a:["Buy car","Create IS","Hire","Clean"],c:1},
+{q:"First step:",a:["Analysis","Investigation","Design","Impl"],c:1},
+{q:"Investigation aims:",a:["Code","Problem","HW","Office"],c:1},
+{q:"Worth solving?",a:["Invest","Impl","Maint","Print"],c:0},
+{q:"Analysis defines:",a:["New","Existing","Future","Comp"],c:1},
+{q:"Design determines:",a:["Old","New","Cable","Map"],c:1},
+{q:"Acquire components:",a:["Invest","Impl","Review","Design"],c:1},
+{q:"Maintenance purpose:",a:["Break","Modify","Sell","Hire"],c:1},
+{q:"Formal group:",a:["Org","IS","Algo","Input"],c:0},
+{q:"For profit goal:",a:["Staff","Shareholder","Office","Speed"],c:1},
+{q:"Non profit:",a:["Banks","Universities","Tech","Stores"],c:1},
+{q:"Value adding:",a:["Supply","Value","Chart","Loop"],c:1},
+{q:"Value chain by:",a:["Gates","Porter","Jobs","Dr"],c:1},
+{q:"SCM helps:",a:["Supplies","Birthdays","Keyboards","Colors"],c:0},
+{q:"CRM manages:",a:["HW","Customers","Emails","Tables"],c:1},
+{q:"Shared assumptions:",a:["System","Culture","Soft","DB"],c:1},
+{q:"Change caused by:",a:["Mouse","Competitors","Holiday","Desk"],c:1},
+{q:"TAM:",a:["Area","Acceptance","Access","Team"],c:1},
+{q:"Technology spread:",a:["Infusion","Diffusion","Accept","Sat"],c:1},
+{q:"Primary goal:",a:["Competitor","Stakeholder","DB","Server"],c:1}
+
+];
+
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+quiz.innerHTML+=`
+<div class="q">
+<b>${i+1}) ${x.q}</b><br>
+${x.a.map((y,j)=>`
+<input type="radio" name="q${i}" value="${j}"> ${y}<br>`).join("")}
+</div>`;
+});
+
+function submitExam(){
+let score=0;
+questions.forEach((x,i)=>{
+let r=document.getElementsByName("q"+i);
+r.forEach(e=>{
+if(e.checked && e.value==x.c) score++;
+});
+});
+let percent=(score/questions.length*100).toFixed(1);
+document.getElementById("result").innerHTML=
+`Score: ${score}/${questions.length}<br>Percentage: ${percent}%`;
+}
+</script>
+
+</body>
+</html>
